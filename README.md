@@ -1,2 +1,283 @@
-# UniGuide-AI
-An intelligent academic advisor powered by Retrieval-Augmented Generation (RAG), Transformer embeddings, hybrid retrieval, and Agentic AI, providing cited answers based on official university regulations.
+﻿<div align="center">
+
+# UniGuide AI
+
+### Intelligent University Regulations & Academic Advisor
+
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![NLP](https://img.shields.io/badge/NLP-Transformers-purple)
+![RAG](https://img.shields.io/badge/Architecture-RAG-orange)
+![FAISS](https://img.shields.io/badge/Search-FAISS-green)
+![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-blue)
+![Streamlit](https://img.shields.io/badge/Interface-Streamlit-red)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+
+**Natural Language Processing - Final Project 2026**
+
+</div>
+
+---
+
+## Project Overview
+
+UniGuide AI is an intelligent academic advisor designed to help
+students understand university regulations through natural language
+questions.
+
+The system uses Retrieval-Augmented Generation (RAG) to retrieve
+relevant academic policies and generate grounded answers with
+document and page citations.
+
+## Problem Statement
+
+University regulations are often distributed across lengthy documents,
+making it difficult for students to find accurate academic information.
+
+UniGuide AI aims to simplify this process by providing an intelligent,
+searchable, and citation-based academic assistant.
+
+## Project Objectives
+
+- Extract and preprocess real university regulations.
+- Compare traditional and semantic retrieval techniques.
+- Implement Transformer-based text embeddings.
+- Build a hybrid retrieval system.
+- Generate grounded answers using RAG.
+- Provide verifiable source citations.
+- Implement Agentic AI capabilities.
+- Evaluate retrieval and answer quality.
+- Deliver a user-friendly academic advisor interface.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Official University Catalog] --> B[PDF Extraction]
+    B --> C[Text Cleaning and Chunking]
+    C --> D[Processed Knowledge Base]
+
+    D --> E[TF-IDF]
+    D --> F[BM25]
+    D --> G[Transformer Embeddings]
+    G --> H[FAISS Vector Search]
+
+    E --> I[Hybrid Retrieval]
+    F --> I
+    H --> I
+
+    J[Student Question] --> K[Academic AI Agent]
+    K --> I
+    K --> L[GPA Calculator]
+    I --> M[Relevant Policy Context]
+    M --> N[Gemini RAG Pipeline]
+    N --> O[Citation Verification]
+    O --> P[Answer with Sources]
+    L --> P
+    P --> Q[Streamlit Interface]
+```
+
+## NLP Techniques
+
+| Technique | Purpose |
+|---|---|
+| Text Preprocessing | Clean extracted policy text |
+| Text Chunking | Divide documents into searchable passages |
+| TF-IDF | Traditional retrieval baseline |
+| BM25 | Keyword-based retrieval |
+| Transformer Embeddings | Semantic text representation |
+| FAISS | Efficient vector similarity search |
+| Hybrid Retrieval | Combine lexical and semantic retrieval |
+| RAG | Generate grounded academic answers |
+| Agentic AI | Select tools and perform multi-step tasks |
+
+## Dataset
+
+| Property | Description |
+|---|---|
+| University | University of Florida |
+| Source | Undergraduate Catalog |
+| Academic Year | 2025-2026 |
+| Original Format | PDF |
+| Original Pages | 2,589 |
+| File Size | Approximately 24.51 MB |
+| Language | English |
+
+The initial knowledge base focuses on academic regulations,
+admission, advising, graduation, registration, examinations,
+academic standing and university deadlines.
+
+Official catalog: https://catalog.ufl.edu/
+
+The system is based on the 2025-2026 catalog and should not be
+considered an official source of current university regulations.
+
+## Team Responsibilities
+
+| Role | Responsibilities | Branch |
+|---|---|---|
+| Lead NLP and AI Engineer | Retrieval, embeddings, RAG, Agentic AI, integration and revision | core-nlp-rag |
+| Data Preparation Engineer | PDF extraction, cleaning, chunking and evaluation dataset | data-preparation |
+| Evaluation and Application Engineer | Evaluation metrics, Streamlit, testing and visualization | evaluation-app |
+
+## Development Timeline
+
+```mermaid
+gantt
+    title UniGuide AI - Development Schedule
+    dateFormat YYYY-MM-DD
+    axisFormat %d Dec
+
+    section Phase 1
+    Data Preparation           :2026-12-10, 2d
+    Retrieval Development      :2026-12-10, 2d
+    UI and Metric Development  :2026-12-10, 2d
+
+    section Phase 2
+    Evaluation Dataset         :2026-12-12, 2d
+    RAG and Agentic AI          :2026-12-12, 2d
+    Evaluation and Integration :2026-12-12, 2d
+
+    section Phase 3
+    Final Revision             :2026-12-14, 1d
+    Testing and Documentation  :2026-12-14, 1d
+
+    section Preparation
+    Team Study and Revision    :2026-12-15, 4d
+    Final Submission           :milestone, 2026-12-19, 0d
+```
+
+## Repository Structure
+
+```text
+UniGuide-AI/
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|   `-- evaluation/
+|-- notebooks/
+|   |-- 01_Data_Preparation.ipynb
+|   |-- 02_Core_NLP_and_RAG.ipynb
+|   |-- 03_Evaluation_and_App.ipynb
+|   `-- UniGuide_AI_Final.ipynb
+|-- src/
+|-- results/
+|   `-- graphs/
+|-- tests/
+|-- documentation/
+|-- vector_store/
+|-- requirements.txt
+|-- .env.example
+|-- .gitignore
+`-- README.md
+```
+
+## Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/mariam-eladawy05/UniGuide-AI.git
+cd UniGuide-AI
+```
+
+### Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Configure Gemini
+
+Copy `.env.example` to `.env` and insert your own Gemini API key.
+
+Never commit API keys or credentials to GitHub.
+
+### Open the Notebooks
+
+```bash
+jupyter notebook
+```
+
+### Run the Application
+
+Once the application has been implemented:
+
+```bash
+streamlit run app.py
+```
+
+## Evaluation Methodology
+
+The planned evaluation compares TF-IDF, BM25, dense retrieval
+and hybrid retrieval using:
+
+- Precision@K
+- Recall@K
+- Mean Reciprocal Rank
+- Hit Rate@K
+- Answer Correctness
+- Citation Accuracy
+- Abstention Accuracy
+- Response Time
+
+Actual experimental results will be added after implementation.
+
+## Development Progress
+
+- [x] Project idea selected
+- [x] Official dataset obtained
+- [x] Repository initialized
+- [x] Team roles assigned
+- [x] Development environment prepared
+- [ ] Data preprocessing
+- [ ] Evaluation dataset
+- [ ] TF-IDF retrieval
+- [ ] BM25 retrieval
+- [ ] Transformer embeddings
+- [ ] FAISS vector search
+- [ ] Hybrid retrieval
+- [ ] Gemini integration
+- [ ] RAG pipeline
+- [ ] Citation verification
+- [ ] Agentic AI
+- [ ] Streamlit interface
+- [ ] Performance evaluation
+- [ ] Final integrated notebook
+- [ ] Demonstration video
+- [ ] Final submission
+
+## Git Workflow
+
+All members work on their assigned development branches.
+
+Changes must be reviewed and tested before merging into main.
+
+Do not push unfinished code directly to main.
+
+## Disclaimer
+
+UniGuide AI is an educational university project.
+It is not affiliated with the University of Florida and does not
+replace official academic advising.
+
+---
+
+<div align="center">
+
+**UniGuide AI | NLP Final Project | 2026**
+
+Making university regulations easier to understand.
+
+</div>

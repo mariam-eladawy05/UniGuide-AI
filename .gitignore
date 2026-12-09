@@ -221,3 +221,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# UniGuide AI - Project exclusions
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+my_env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated vector indexes and models
+vector_store/*
+!vector_store/.gitkeep
+models/
+.cache/
+*.faiss
+
+# Credentials
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+Thumbs.db

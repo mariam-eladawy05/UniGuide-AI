@@ -1,0 +1,17 @@
+pymupdf
+numpy
+pandas
+scipy
+scikit-learn
+sentence-transformers
+faiss-cpu
+rank-bm25
+google-genai
+python-dotenv
+streamlit
+matplotlib
+jupyter
+notebook
+ipykernel
+nbformat
+pytest
