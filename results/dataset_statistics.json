@@ -1,0 +1,45 @@
+{
+    "document": "UF Undergraduate Catalog 2025-2026",
+    "academic_year": "2025-2026",
+    "knowledge_base": {
+        "total_pdf_pages": 2589,
+        "selected_pages": 112,
+        "indexed_pages": 112,
+        "page_coverage_percent": 100.0,
+        "total_chunks": 299,
+        "total_cleaned_words": 56804,
+        "chunk_size_words": 250,
+        "chunk_overlap_words": 40,
+        "minimum_chunk_words": 43,
+        "maximum_chunk_words": 250,
+        "average_chunk_words": 215.0,
+        "chunks_by_section": {
+            "Admission and Readmission": 14,
+            "Academic Policies and Student Information": 178,
+            "Academic Regulations": 76,
+            "Dates, Deadlines and Student Services": 31
+        },
+        "pages_by_section": {
+            "Admission and Readmission": 5,
+            "Academic Policies and Student Information": 64,
+            "Academic Regulations": 28,
+            "Dates, Deadlines and Student Services": 15
+        },
+        "duplicate_chunk_ids": 0,
+        "empty_chunks": 0
+    },
+    "evaluation_dataset": {
+        "total_questions": 60,
+        "questions_by_category": {
+            "direct": 40,
+            "scenario": 10,
+            "unanswerable": 10
+        },
+        "answerable_questions": 50,
+        "unanswerable_questions": 10,
+        "unique_question_ids": 60,
+        "duplicate_questions": 0,
+        "missing_values": 0,
+        "invalid_page_references": 0
+    }
+}
