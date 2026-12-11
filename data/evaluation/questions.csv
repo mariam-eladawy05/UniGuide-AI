@@ -1,0 +1,61 @@
+question_id,question,reference_answer,relevant_pages,category,answerable
+Q001,Does meeting UF's minimum admission requirements guarantee admission?,"No. Admission is selective, and meeting the minimum requirements does not guarantee admission.",[23],direct,true
+Q002,What health documentation must admitted students provide before registering for classes?,Students must provide proof of immunization and have their mandatory health form approved by the Student Health Care Center.,[23],direct,true
+Q003,Which email account receives official university correspondence?,The student's GatorLink email account.,"[23, 1935]",direct,true
+Q004,Which application platform must freshman applicants use?,The Common Application.,[24],direct,true
+Q005,Is Early Action admission binding at UF?,No. Early Action is a non-binding application option.,[24],direct,true
+Q006,Which standardized admission tests are accepted for freshman applicants?,"ACT, CLT, or SAT.","[24, 25]",direct,true
+Q007,How much is the freshman tuition deposit?,The non-refundable freshman tuition deposit is $200.,[25],direct,true
+Q008,What is the minimum overall GPA required for transfer eligibility?,"A minimum overall GPA of 2.0, as calculated by UF.",[26],direct,true
+Q009,After how many consecutive terms without enrollment must an undergraduate apply for readmission?,Three consecutive terms.,[27],direct,true
+Q010,What is the minimum absence period required to petition under the Fresh Start Program?,"At least five calendar years, during which the former student has engaged predominantly in non-academic activities.",[27],direct,true
+Q011,How many credits must a student have before applying for a minor?,At least 45 credits.,[1829],direct,true
+Q012,Can students on college probation apply for a minor?,No. Students on college probation cannot apply for a minor.,[1829],direct,true
+Q013,How many distinct credits must each certificate contain relative to other certificates and minors awarded to the student?,At least nine distinct credits.,[1829],direct,true
+Q014,What minimum grades are required in courses needed to complete an undergraduate certificate?,A minimum grade of C or S in each required course.,[1829],direct,true
+Q015,How often should students review their degree audit?,Every semester.,[1830],direct,true
+Q016,What is the purpose of Universal Tracking at UF?,It monitors students' progress toward degree requirements and provides feedback on their academic progression.,[1831],direct,true
+Q017,What happens if a student is off-track for two consecutive terms during the first five critical-tracking semesters?,The student must change to a more appropriate major.,[1832],direct,true
+Q018,What is the minimum GPA required to graduate from a UF undergraduate degree program?,A minimum GPA of 2.0. Individual colleges may specify additional academic standards.,"[1832, 1896]",direct,true
+Q019,When should a student notify an instructor about a planned excused absence?,As early as possible before the class or required class activity.,[1900],direct,true
+Q020,Where can students order their official UF transcripts?,Online through ONE.UF.,[1920],direct,true
+Q021,How does UF define good academic standing?,"Students are in good standing if they are eligible to continue or re-enroll at the university, even if they are on probation.",[1896],direct,true
+Q022,What is the purpose of academic probation?,To formally notify a student that they may not be making satisfactory academic progress.,[1896],direct,true
+Q023,Can students who have already graduated submit an academic petition?,No. Students who have graduated are not eligible to petition.,[1896],direct,true
+Q024,What is the deadline for submitting a fee refund request after a semester ends?,Within six months of the close of the applicable semester.,[1896],direct,true
+Q025,Can a petitions committee require an instructor to change a student's grade?,No. A petitions committee cannot direct an instructor to change a grade.,[1896],direct,true
+Q026,When should students contact their instructors following an emergency-related absence?,As soon as conditions permit.,[1900],direct,true
+Q027,Must students provide second-party certification for an absence due to religious observance?,No. Second-party certification is not required for an absence due to religious observance.,[1900],direct,true
+Q028,Can an instructor assign a failing grade because of excessive absences?,"Yes. After due warning, an instructor may prohibit further attendance and assign a failing grade for excessive absences.",[1900],direct,true
+Q029,What score is required on the Florida Civic Literacy Examination to satisfy the assessment requirement?,A score of 60.,[1902],direct,true
+Q030,How many transfer credits should students expect with an AA degree from a Florida public community or state college?,60 transfer credits.,[1920],direct,true
+Q031,Who determines how transfer credits apply to a student's degree?,The student's UF college.,[1920],direct,true
+Q032,How many earned credits classify an undergraduate student as a senior?,90 or more earned credits.,[1920],direct,true
+Q033,Which office maintains students' academic records?,The Office of the University Registrar.,[1920],direct,true
+Q034,Can UF withhold a transcript because of an outstanding financial obligation?,Yes. The university maintains the right to withhold a transcript when a student has an outstanding financial obligation.,[1921],direct,true
+Q035,Do UF transcripts distinguish between courses taken online and in a classroom?,No. Transcripts do not differentiate between degrees or courses taken online or in a classroom.,[1921],direct,true
+Q036,At what time are academic deadlines effective unless otherwise specified?,11:59 p.m. on the last date.,[1921],direct,true
+Q037,Which portal should students use to submit forms to the Office of the University Registrar?,The Secure Upload Portal.,[1921],direct,true
+Q038,Who can use the Alan and Cathy Hitchcock Field and Fork Pantry?,"Current students, faculty, and staff experiencing food insecurity.",[1935],direct,true
+Q039,"How many days per week is U Matter, We Care available to assist students in distress?",Seven days a week.,[1935],direct,true
+Q040,Which university service provides accommodations and assistive technology for students with disabilities?,The Disability Resource Center.,[1935],direct,true
+Q041,A student has completed 50 credits but is currently on college probation. Can they apply for a minor?,"No. Although the student meets the minimum requirement of 45 credits, students on college probation cannot apply for a minor.",[1829],scenario,true
+Q042,A former UF student has missed three consecutive terms and earned a D average at another university since leaving UF. Do they satisfy the readmission requirements?,No. They must apply for readmission after three consecutive terms and must have a C or higher average at each institution attended since leaving UF.,[27],scenario,true
+Q043,A transfer applicant has 65 transferable semester credits but an overall GPA of 1.8. Do they meet the minimum transfer eligibility requirements?,"No. Although the applicant meets the credit requirement, the minimum overall GPA required for transfer eligibility is 2.0.",[26],scenario,true
+Q044,An admitted freshman has paid the tuition deposit but has not submitted proof of immunization. Can they register for classes?,No. Paying the tuition deposit does not remove the immunization requirement. The mandatory health form must be received and approved before registration.,"[23, 25]",scenario,true
+Q045,A student is off-track for two consecutive terms during critical-tracking semesters six through eight. Must they change their major under the same rule that applies during semesters one through five?,"No. During semesters six through eight, the student must revise their graduation plan and undergo more intensive academic counseling. The mandatory major change rule applies during the first five semesters.",[1832],scenario,true
+Q046,"A student has completed every required course for an undergraduate certificate, but one required course has a grade of D. Can they receive the certificate?",No. Every required certificate course must be completed with a minimum grade of C or S.,[1829],scenario,true
+Q047,"A student has a cumulative UF GPA of 1.9 and wants to graduate. Can they satisfy the minimum graduation GPA, and can a petitions committee direct an instructor to increase their grade?","No. Graduation requires a minimum GPA of 2.0, and a petitions committee cannot direct an instructor to change a grade.","[1832, 1896]",scenario,true
+Q048,A student is readmitted under the Fresh Start Program. They previously earned a C in one UF course and a D in another. How are their previous credits and grades treated?,"The course with a C may count toward earned UF credits and the degree. The D does not meet the Fresh Start credit requirement. Previous UF grades are excluded from the UF GPA, but all previous attempts and grades remain on the academic record.",[27],scenario,true
+Q049,An international freshman applicant whose native language is not English has submitted SAT scores but no TOEFL or IELTS scores. Have they satisfied the catalog's language testing requirement?,No. Applicants whose native language is not English must also submit official TOEFL or IELTS scores.,[25],scenario,true
+Q050,"A student has completed all certificate coursework, including the required grades, but has never applied for admission to the certificate program. Can they immediately apply to receive the certificate through ONE.UF?","No. The student must first apply for admission to the certificate program, even if all certificate requirements have already been completed.",[1829],scenario,true
+Q051,What is the current status of my personal UF admission application?,The indexed catalog does not contain individual admission application records.,[],unanswerable,false
+Q052,How many seats are currently available in my preferred calculus class?,The indexed catalog does not provide real-time course seat availability.,[],unanswerable,false
+Q053,What grade did I receive in my mathematics course last semester?,The indexed catalog does not contain individual student grades.,[],unanswerable,false
+Q054,What is the exact amount of financial aid that I will receive next semester?,The indexed catalog does not contain individual financial aid award decisions.,[],unanswerable,false
+Q055,Which academic advisor has been personally assigned to me?,The indexed catalog does not contain individual academic advisor assignments.,[],unanswerable,false
+Q056,What will UF's undergraduate tuition fees be in the 2030-2031 academic year?,The indexed 2025-2026 catalog does not establish tuition fees for the 2030-2031 academic year.,[],unanswerable,false
+Q057,Has my personal request to change my major been approved?,The indexed catalog does not contain individual major change application decisions.,[],unanswerable,false
+Q058,What is my assigned university housing room number?,The indexed catalog does not contain individual housing assignments.,[],unanswerable,false
+Q059,What questions will appear on my final chemistry examination next semester?,The indexed catalog does not provide the contents of future individual course examinations.,[],unanswerable,false
+Q060,How many students will apply to UF in the 2030 admission cycle?,The indexed catalog does not provide future admission application counts.,[],unanswerable,false
