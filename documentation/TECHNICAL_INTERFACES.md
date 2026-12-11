@@ -1,4 +1,4 @@
-﻿# UniGuide AI - Shared Technical Interfaces
+# UniGuide AI - Shared Technical Interfaces
 
 ## 1. Raw Dataset
 
@@ -77,7 +77,7 @@ Each result must include:
 
 Module:
 
-src/rag_pipeline.py
+src/rag.py
 
 Function:
 
@@ -133,3 +133,47 @@ The example values are illustrative, not verified policy statements.
 - Commit meaningful changes regularly.
 - Submit changes through pull requests.
 - The lead developer reviews all changes before merging.
+
+## 8. Agentic RAG Interface
+
+Module: `src/agent.py`
+
+```python
+from src.agent import agent_answer_question
+
+result = agent_answer_question("What are the minimum admission requirements?")
+```
+
+The agent returns all standard RAG response fields, plus:
+
+| Field | Description |
+|---|---|
+| trace | Ordered agent execution events |
+| retrieval_rounds | Number of retrieval rounds performed |
+| evidence_count | Number of accumulated evidence chunks |
+| evidence_chunk_ids | Original identifiers of accumulated chunks |
+
+Each validated citation also includes `source_id` and `chunk_id`.
+
+The agent supports:
+
+- Local request validation.
+- Intelligent request analysis.
+- Retrieval method selection.
+- Evidence sufficiency assessment.
+- Autonomous query reformulation.
+- Contextual neighbor expansion.
+- Grounded answer generation.
+- Citation validation.
+- Controlled error handling.
+
+### Execution Constraints
+
+- Maximum retrieval rounds: 3.
+- Maximum context chunks: 12.
+- Maximum structured evidence assessment attempts: 3.
+- Maximum API attempts per retry-wrapper call: 3.
+
+Use `src.rag.answer_question` for baseline RAG and `src.agent.agent_answer_question` for agentic RAG.
+
+The Streamlit application should use the agentic interface as its primary answering pipeline.

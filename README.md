@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # UniGuide AI
 
@@ -67,12 +67,14 @@ flowchart TD
 
     J[Student Question] --> K[Academic AI Agent]
     K --> I
-    K --> L[GPA Calculator]
-    I --> M[Relevant Policy Context]
-    M --> N[Gemini RAG Pipeline]
+
+    I --> M[Evidence Assessment]
+    M -->|Incomplete evidence| R[Query Reformulation and Neighbor Expansion]
+    R --> I
+    M -->|Sufficient evidence| N[Gemini RAG Pipeline]
     N --> O[Citation Verification]
     O --> P[Answer with Sources]
-    L --> P
+
     P --> Q[Streamlit Interface]
 ```
 
@@ -241,17 +243,17 @@ Actual experimental results will be added after implementation.
 - [x] Repository initialized
 - [x] Team roles assigned
 - [x] Development environment prepared
-- [ ] Data preprocessing
-- [ ] Evaluation dataset
-- [ ] TF-IDF retrieval
-- [ ] BM25 retrieval
-- [ ] Transformer embeddings
-- [ ] FAISS vector search
-- [ ] Hybrid retrieval
-- [ ] Gemini integration
-- [ ] RAG pipeline
-- [ ] Citation verification
-- [ ] Agentic AI
+- [x] Data preprocessing
+- [x] Evaluation dataset
+- [x] TF-IDF retrieval
+- [x] BM25 retrieval
+- [x] Transformer embeddings
+- [x] FAISS vector search
+- [x] Hybrid retrieval
+- [x] Gemini integration
+- [x] RAG pipeline
+- [x] Citation verification
+- [x] Agentic AI
 - [ ] Streamlit interface
 - [ ] Performance evaluation
 - [ ] Final integrated notebook
