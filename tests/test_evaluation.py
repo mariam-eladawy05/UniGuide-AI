@@ -232,3 +232,166 @@ def test_timed_call_returns_result_and_time():
     result, seconds = timed_call(lambda x: x * 2, 21)
     assert result == 42
     assert seconds >= 0
+
+
+# ---- Generation run: checkpointing, error kinds, grading (ALL MOCK) ----
+
+from src.evaluation import (  # noqa: E402
+    GeminiCallCounter,
+    apply_grades,
+    classify_error,
+    grade_template,
+    load_generation_results,
+    run_generation_with_checkpoint,
+    token_f1,
+)
+
+
+def three_mock_questions():
+    pd = pytest.importorskip("pandas")
+    return pd.DataFrame({
+        "question_id": ["M1", "M2", "M3"],
+        "question": ["mock q1", "mock q2", "mock q3"],
+        "reference_answer": ["mock gpa of 2.0 required", "mock", "mock"],
+        "category": ["direct", "direct", "unanswerable"],
+        "relevant_pages_list": [[2], [5], []],
+        "answerable_flag": [True, True, False],
+    })
+
+
+class MockApiError(Exception):
+    def __init__(self, code):
+        super().__init__(f"mock API error {code}")
+        self.code = code
+
+
+class MockClient:
+    """MOCK Gemini client: raises the queued error codes, else returns 'ok'."""
+
+    def __init__(self, fail_codes=()):
+        self.fail_codes = list(fail_codes)
+        self.models = type("Models", (), {})()
+        self.models.generate_content = self._generate
+
+    def _generate(self, **kwargs):
+        if self.fail_codes:
+            raise MockApiError(self.fail_codes.pop(0))
+        return "ok"
+
+
+def mock_pipeline(client):
+    """MOCK pipeline in the lead's style: it swallows API errors into status ERROR."""
+    def answer(question):
+        try:
+            client.models.generate_content(contents=question)
+        except Exception:
+            return {"answer": "mock error", "status": "ERROR", "citations": []}
+        if question == "mock q3":
+            return {"answer": "mock decline", "status": "INSUFFICIENT_INFORMATION", "citations": []}
+        return {"answer": "mock gpa 2.0 [S1]", "status": "ANSWERED",
+                "citations": [{"page": 2, "chunk_id": "c1"}], "response_time_seconds": 6.0}
+    return answer
+
+
+def test_token_f1():
+    assert token_f1("A GPA of 2.0 is required [S1]", "2.0 GPA required") == 1.0
+    assert token_f1("", "anything") == 0.0
+    assert 0 < token_f1("mock gpa 2.0", "mock gpa of 3.0 required") < 1
+
+
+def test_classify_error():
+    assert classify_error("ANSWERED", [429]) == ""  # a retry that then worked is not an error
+    assert classify_error("ERROR", [429, 429]) == "api_quota"
+    assert classify_error("ERROR", [503]) == "api_server"
+    assert classify_error("ERROR", ["ConnectionError"]) == "api_other"
+    assert classify_error("ERROR", []) == "pipeline"
+
+
+def test_counter_counts_calls_and_codes():
+    client = MockClient(fail_codes=[429])
+    counter = GeminiCallCounter().wrap(client)
+    GeminiCallCounter().wrap(client)  # wrapping twice must not double count
+    counter = GeminiCallCounter().wrap(client)
+    with pytest.raises(MockApiError):
+        client.models.generate_content(contents="x")
+    client.models.generate_content(contents="x")
+    assert counter.calls == 2
+    assert counter.error_codes == [429]
+
+
+def test_checkpoint_resumes_and_retries_api_failures(tmp_path):
+    path = str(tmp_path / "gen.csv")
+    questions = three_mock_questions()
+    client = MockClient()
+    counter = GeminiCallCounter().wrap(client)
+
+    # First run stops after one question (as if interrupted).
+    df, info = run_generation_with_checkpoint(questions, mock_pipeline(client), "mock",
+                                              path, counter=counter, limit=1, log=lambda m: None)
+    assert info["attempted"] == 1 and info["remaining"] == 2
+    assert os.path.exists(path)
+
+    # Second run: question M2 hits a server error, M3 abstains.
+    client.fail_codes = [503]
+    df, info = run_generation_with_checkpoint(questions, mock_pipeline(client), "mock",
+                                              path, counter=counter, log=lambda m: None)
+    assert info["attempted"] == 2
+    saved = load_generation_results(path)
+    assert saved.set_index("question_id").loc["M2", "error_kind"] == "api_server"
+    assert info["remaining"] == 1
+
+    # Third run retries only M2, which now works.
+    seen = []
+    df, info = run_generation_with_checkpoint(questions, mock_pipeline(client), "mock", path,
+                                              counter=counter, log=seen.append)
+    assert info["attempted"] == 1 and info["remaining"] == 0
+    saved = load_generation_results(path).set_index("question_id")
+    assert list(saved.index) == ["M1", "M2", "M3"]
+    assert saved.loc["M2", "status"] == "ANSWERED"
+    assert saved.loc["M3", "abstained_correctly"] is True
+    assert saved.loc["M1", "api_calls"] == 1
+    assert saved.loc["M1", "seconds_excluding_builtin_pauses"] == pytest.approx(1.0)
+
+
+def test_checkpoint_stops_on_repeated_quota_errors(tmp_path):
+    path = str(tmp_path / "gen.csv")
+    client = MockClient(fail_codes=[429, 429, 429])
+    counter = GeminiCallCounter().wrap(client)
+    df, info = run_generation_with_checkpoint(three_mock_questions(), mock_pipeline(client),
+                                              "mock", path, counter=counter,
+                                              stop_after_quota_errors=2, log=lambda m: None)
+    assert info["stopped_for_quota"] is True
+    assert info["attempted"] == 2  # M3 was never sent
+    assert set(load_generation_results(path)["error_kind"]) == {"api_quota"}
+
+
+def test_grades_attach_only_to_the_graded_answer(tmp_path):
+    pd = pytest.importorskip("pandas")
+    path = str(tmp_path / "gen.csv")
+    client = MockClient()
+    counter = GeminiCallCounter().wrap(client)
+    run_generation_with_checkpoint(three_mock_questions(), mock_pipeline(client), "mock",
+                                   path, counter=counter, log=lambda m: None)
+    results = load_generation_results(path)
+
+    template = grade_template(results)
+    assert len(template) == 2  # answerable questions only
+    template["answer_correct"] = [1.0, 0.5]
+    template["grader"] = "mock grader"
+    stale_row = template.iloc[[0]].assign(answer_fingerprint="000000000000")
+    grades = pd.concat([template, stale_row.assign(question_id="M2")])
+    grades = grades.drop_duplicates(["pipeline", "question_id", "answer_fingerprint"])
+
+    merged, stale = apply_grades(results, grades)
+    assert len(stale) == 1
+    assert merged.set_index("question_id").loc["M2", "answer_correct"] == 0.5
+
+    summary = summarize_generation(merged, by_category=True)
+    overall = summary[summary["category"] == "all"].iloc[0]
+    assert overall["answer_correctness"] == 0.75
+    assert overall["end_to_end_accuracy"] == pytest.approx((1 + 0.5 + 1) / 3)
+    assert overall["false_abstention_rate"] == 0.0
+    assert set(summary["category"]) == {"all", "direct", "unanswerable"}
+
+    with pytest.raises(ValueError):
+        apply_grades(results, template.assign(answer_correct=0.7))
