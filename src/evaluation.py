@@ -749,6 +749,11 @@ def summarize_generation(results_df, by_category: bool = False):
                 "citation_page_match": _rate(answerable["citation_page_match"]),
                 "citation_page_precision": _rate(answerable.get("citation_page_precision", [])),
                 "abstention_accuracy": _rate(unanswerable["abstained_correctly"]),
+                # Declined in either way (INSUFFICIENT_INFORMATION or a clarification
+                # request) instead of answering; ERROR rows are left out.
+                "unanswerable_declined_rate": _rate(
+                    unanswerable.loc[unanswerable["status"] != STATUS_ERROR, "status"]
+                    .isin(DECLINE_STATUSES)),
                 "technical_errors": int((g["technical_error"] == True).sum()),  # noqa: E712
                 "api_quota_errors": int((g.get("error_kind", pd.Series(dtype=str)) == "api_quota").sum()),
                 "mean_token_f1": _rate(answerable.get("token_f1", [])),

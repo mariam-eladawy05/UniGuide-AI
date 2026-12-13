@@ -146,8 +146,10 @@ def main() -> int:
         if not args.skip_retrieval:
             run_retrieval(questions)
         counter = make_counter()
+        api_failures = 0
         for name in args.pipelines:
             info = run_pipeline(questions, name, counter, args.limit)
+            api_failures += info["remaining"]
             if info["stopped_for_quota"]:
                 log("Stopped because of the Gemini quota. Nothing is lost; run the same "
                     "command again later (the free tier resets daily) to continue.")
@@ -162,7 +164,12 @@ def main() -> int:
         log("Interrupted. Everything finished so far is saved; run the same command to continue.")
         return 130
 
-    log("All done. Next: git add results && git commit && git push (see the steps you were given).")
+    if api_failures:
+        log(f"Finished, but {api_failures} questions failed because of the Gemini API "
+            "(server or network errors). Run the same command again to retry only those.")
+    else:
+        log("All done: every question has a final result.")
+    log("Next: git add results && git commit && git push (see the steps you were given).")
     return 0
 
 

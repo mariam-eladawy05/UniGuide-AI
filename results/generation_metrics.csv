@@ -1,0 +1,9 @@
+pipeline,category,n_questions,n_answerable,n_unanswerable,answer_correctness,n_graded,end_to_end_accuracy,answered_rate_on_answerable,false_abstention_rate,citation_page_match,citation_page_precision,abstention_accuracy,unanswerable_declined_rate,technical_errors,api_quota_errors,mean_token_f1,mean_response_seconds,median_response_seconds,mean_api_calls,mean_seconds_excluding_builtin_pauses
+baseline,all,60,50,10,0.74,50,0.7666666666666667,0.74,0.04,0.972972972972973,0.9594594594594594,0.9,0.9,11,0,0.5050163351093981,10.159255,6.428850000000001,1.0,5.159254999999999
+agentic,all,60,50,10,0.81,50,0.775,0.82,0.02,1.0,0.975609756097561,0.6,1.0,8,0,0.5292684400588393,23.943125,19.16735,2.8,9.943125
+baseline,direct,40,40,0,0.775,40,0.775,0.775,0.025,0.967741935483871,0.9516129032258065,,,8,0,0.5154768596768996,11.66807,6.696999999999999,1.0,6.66807
+agentic,direct,40,40,0,0.8,40,0.8,0.8,0.025,1.0,0.984375,,,7,0,0.5469612235352153,23.5347975,19.56205,3.125,7.909797499999999
+baseline,scenario,10,10,0,0.6,10,0.6,0.6,0.1,1.0,1.0,,,3,0,0.45097029151064055,7.592490000000001,6.2957,1.0,2.59249
+agentic,scenario,10,10,0,0.85,10,0.85,0.9,0.0,1.0,0.9444444444444444,,,1,0,0.46636076547616917,40.79516,24.8373,3.3,24.29516
+baseline,unanswerable,10,0,10,,0,0.9,,,,,0.9,0.9,0,0,,6.69076,6.2633,1.0,1.6907600000000003
+agentic,unanswerable,10,0,10,,0,0.6,,,,,0.6,1.0,0,0,,8.7244,7.0667,1.0,3.7244
