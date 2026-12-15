@@ -89,37 +89,54 @@ def run_pipeline(questions, name: str, counter, limit) -> dict:
 
 
 def run_app_check(questions) -> None:
-    """Drive app.py headlessly with the real pipelines and record what it shows."""
+    """Drive app.py headlessly with the real pipelines and record what it shows.
+
+    The app keeps each answer in st.session_state (see uniguide_ui/state.py), so
+    the check asks through the chat box and reads back the stored turn and the
+    citation cards the page drew. A temporary history file keeps these test
+    conversations out of the user's own chat history.
+    """
+    import tempfile
+
     import pandas as pd
     from streamlit.testing.v1 import AppTest
 
     rows = []
     demo = questions.set_index("question_id").loc[list(DEMO_QUESTIONS)]
-    for pipeline in ("Agentic RAG", "Baseline RAG"):
-        for qid, q in demo.iterrows():
-            at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=900)
-            at.run()
-            at.sidebar.radio[0].set_value(pipeline)
-            at.text_area[0].input(q["question"])
-            at.button[0].click()
-            start = time.perf_counter()
-            at.run()
-            seconds = time.perf_counter() - start
-            alerts = ([("success", a.value) for a in at.success] + [("info", a.value) for a in at.info]
-                      + [("warning", a.value) for a in at.warning] + [("error", a.value) for a in at.error])
-            shown_status = next((text.rsplit("(", 1)[-1].rstrip(")") for _, text in alerts
-                                 if text.endswith(")")), "")
-            markdown = [m.value for m in at.markdown]
-            rows.append({
-                "pipeline": pipeline, "question_id": qid, "question": q["question"],
-                "expected": "answer" if ev.parse_answerable(q["answerable"]) else "abstain",
-                "status_shown": shown_status,
-                "citations_shown": sum(1 for m in markdown if ", page " in m),
-                "app_exceptions": len(at.exception),
-                "seconds": round(seconds, 1),
-            })
-            log(f"app check: {pipeline} {qid} -> {shown_status or 'no status'}, "
-                f"{rows[-1]['citations_shown']} citations, {len(at.exception)} exceptions")
+    pipelines = {"Agentic RAG": "agentic", "Baseline RAG": "baseline"}
+    previous = os.environ.get("UNIGUIDE_HISTORY_PATH")
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["UNIGUIDE_HISTORY_PATH"] = str(Path(tmp) / "conversations.json")
+        try:
+            for pipeline, key in pipelines.items():
+                for qid, q in demo.iterrows():
+                    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=900)
+                    at.run()
+                    at.radio(key="ug_pipeline").set_value(key)
+                    at.run()
+                    at.chat_input[0].set_value(q["question"])
+                    start = time.perf_counter()
+                    at.run()
+                    seconds = time.perf_counter() - start
+                    conversation = at.session_state["ug_conversations"][at.session_state["ug_current"]]
+                    turn = conversation["turns"][-1] if conversation["turns"] else {}
+                    result = turn.get("result") or {}
+                    markdown = [m.value for m in at.markdown]
+                    rows.append({
+                        "pipeline": pipeline, "question_id": qid, "question": q["question"],
+                        "expected": "answer" if ev.parse_answerable(q["answerable"]) else "abstain",
+                        "status_shown": result.get("status", ""),
+                        "citations_shown": sum(m.count("<div class='ug-cite'>") for m in markdown),
+                        "app_exceptions": len(at.exception),
+                        "seconds": round(seconds, 1),
+                    })
+                    log(f"app check: {pipeline} {qid} -> {rows[-1]['status_shown'] or 'no status'}, "
+                        f"{rows[-1]['citations_shown']} citations, {len(at.exception)} exceptions")
+        finally:
+            if previous is None:
+                os.environ.pop("UNIGUIDE_HISTORY_PATH", None)
+            else:
+                os.environ["UNIGUIDE_HISTORY_PATH"] = previous
     pd.DataFrame(rows).to_csv(RESULTS / "app_check.csv", index=False)
     log("app check: saved results/app_check.csv")
 

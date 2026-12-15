@@ -214,11 +214,15 @@ jupyter notebook
 
 ### Run the Application
 
-Once the application has been implemented:
-
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
+
+The app has four pages: the AI Academic Advisor chat (Agentic RAG or
+Baseline RAG), the Evaluation Dashboard (read from the files in `results/`),
+System Architecture and About. Chat history is saved locally in
+`.uniguide_history/`, which git ignores. The first question loads the
+embedding model, so it can take a minute.
 
 ## Evaluation Methodology
 

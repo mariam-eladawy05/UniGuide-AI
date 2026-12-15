@@ -255,3 +255,6 @@ secrets.json
 # Operating system
 .DS_Store
 Thumbs.db
+
+# UniGuide AI app: local chat history
+.uniguide_history/

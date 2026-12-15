@@ -1,0 +1,15 @@
+# UniGuide AI - Streamlit theme. The app adds its own CSS on top (uniguide_ui/theme.py).
+[theme]
+base = "dark"
+primaryColor = "#7C6CF6"
+backgroundColor = "#0A0F1F"
+secondaryBackgroundColor = "#111833"
+textColor = "#E7EAF6"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false

@@ -13,7 +13,7 @@ On a branch that has the lead's `src/` modules (for example after `main` is
 merged), from the repository root:
 
 ```bash
-python -m pytest tests/test_evaluation.py -q
+python -m pytest tests/test_evaluation.py tests/test_app_ui.py -q
 python -m streamlit run app.py
 ```
 
@@ -28,9 +28,12 @@ python -m streamlit run app.py
 Florida 2025-2026 undergraduate catalog. Every answer shows its status, the
 catalog pages it used and the excerpts that support it."
 
-Point out the question box, status, answer, citations (document, page,
-section, excerpt), tools used and response time. The sidebar chooses the
-agentic pipeline (default), the baseline RAG or the mock mode.
+Point out the welcome page and its suggested questions, then the chat box.
+Each answer shows its status, the answer with numbered source markers,
+citation cards (document, page, section; open one to read its excerpt) and
+the response statistics: response time, retrieval rounds, evidence chunks and
+citations. The sidebar switches between Agentic RAG (default) and Baseline
+RAG, starts a new conversation and lists recent conversations.
 
 ## 2. Answerable question (1 min)
 
@@ -44,8 +47,6 @@ allows.
 
 ## 3. Scenario question (1 min)
 
-Turn on **Show agent steps** in the sidebar.
-
 Ask: **A transfer applicant has 65 transferable semester credits but an
 overall GPA of 1.8. Do they meet the minimum transfer eligibility
 requirements?** (Q043)
@@ -53,8 +54,9 @@ requirements?** (Q043)
 Dataset answer: No. The credit requirement is met, but the overall GPA is
 below the minimum (page 26).
 
-Open "Agent steps" and explain in one sentence: the agent checks whether its
-evidence is enough and can search again before it answers.
+Open "Agent execution timeline" under the answer and explain in one
+sentence: the agent checks whether its evidence is enough and can search
+again before it answers.
 
 ## 4. Unanswerable question (45 s)
 
@@ -68,15 +70,17 @@ to decline. We measure this separately as abstention accuracy."
 
 ## 5. Edge cases (30 s)
 
-- Press **Ask** with an empty box: the app asks for a question.
-- Choose **Mock (demo only)**: the yellow banner shows the answer is demo
-  data. It is never presented as a real catalog answer.
+- Switch to **Baseline RAG** in the sidebar: earlier answers stay on screen,
+  and the next question uses the single hybrid search pipeline.
+- Press **New conversation**, then reopen the earlier one from
+  **Recent conversations**.
 - Without an API key the app shows a clear message instead of crashing.
+  There is no demo or mock mode: every answer on screen is a real one.
 
 ## 6. Evaluation results (1 min 30 s)
 
-Open `results/graphs/retrieval_comparison.png` and
-`results/graphs/response_time_comparison.png`.
+Open the **Evaluation Dashboard** page (or `results/graphs/` in a file
+window). Its charts read the files in `results/` when the page opens.
 
 Explain:
 
