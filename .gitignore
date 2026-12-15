@@ -258,3 +258,12 @@ Thumbs.db
 
 # UniGuide AI app: local chat history
 .uniguide_history/
+
+# Temporary UniGuide development artifacts
+/*.zip
+/final_grading/
+/final_notebooks/
+/notebooks/*_Backup.ipynb
+/notebooks/*_Draft.ipynb
+/results/final_notebook_draft/
+/results/notebook_verified/
