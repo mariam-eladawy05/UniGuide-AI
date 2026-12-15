@@ -1,0 +1,135 @@
+2026-12-13 05:21:36 Loaded 60 questions (50 answerable)
+2026-12-13 05:21:43 Retrieval: scoring tfidf, bm25, dense and hybrid on the answerable questions...
+2026-12-13 05:21:44 Retrieval: saved results/retrieval_results.csv (600 rows, 0 errors)
+2026-12-13 05:21:44 baseline: starting (saving after every question)
+2026-12-13 05:21:51 [baseline 1/60] Q001 ANSWERED 6.3s, 1 API calls
+2026-12-13 05:21:57 [baseline 2/60] Q002 ANSWERED 5.9s, 1 API calls
+2026-12-13 05:22:03 [baseline 3/60] Q003 ERROR [pipeline] 6.0s, 1 API calls
+2026-12-13 05:22:12 [baseline 4/60] Q004 ANSWERED 9.6s, 1 API calls
+2026-12-13 05:22:22 [baseline 5/60] Q005 ANSWERED 10.4s, 1 API calls
+2026-12-13 05:22:29 [baseline 6/60] Q006 ERROR [pipeline] 6.1s, 1 API calls
+2026-12-13 05:22:42 [baseline 7/60] Q007 ANSWERED 12.9s, 1 API calls
+2026-12-13 05:22:48 [baseline 8/60] Q008 ANSWERED 6.7s, 1 API calls
+2026-12-13 05:23:05 [baseline 9/60] Q009 ANSWERED 16.8s, 1 API calls
+2026-12-13 05:24:29 [baseline 10/60] Q010 ANSWERED 83.5s, 1 API calls
+2026-12-13 05:24:35 [baseline 11/60] Q011 ANSWERED 6.6s, 1 API calls
+2026-12-13 05:24:42 [baseline 12/60] Q012 ANSWERED 6.6s, 1 API calls
+2026-12-13 05:24:51 [baseline 13/60] Q013 ANSWERED 8.7s, 1 API calls
+2026-12-13 05:24:58 [baseline 14/60] Q014 ANSWERED 7.4s, 1 API calls
+2026-12-13 05:25:04 [baseline 15/60] Q015 ANSWERED 6.2s, 1 API calls
+2026-12-13 05:25:11 [baseline 16/60] Q016 ANSWERED 6.4s, 1 API calls
+2026-12-13 05:25:18 [baseline 17/60] Q017 ANSWERED 7.0s, 1 API calls
+2026-12-13 05:25:24 [baseline 18/60] Q018 INSUFFICIENT_INFORMATION 6.3s, 1 API calls
+2026-12-13 05:25:40 [baseline 19/60] Q019 ANSWERED 16.1s, 1 API calls
+2026-12-13 05:25:57 [baseline 20/60] Q020 ANSWERED 17.3s, 1 API calls
+2026-12-13 05:26:05 [baseline 21/60] Q021 ANSWERED 7.3s, 1 API calls
+2026-12-13 05:26:13 [baseline 22/60] Q022 ANSWERED 8.3s, 1 API calls
+2026-12-13 05:26:19 [baseline 23/60] Q023 ANSWERED 6.4s, 1 API calls
+2026-12-13 05:26:25 [baseline 24/60] Q024 ANSWERED 6.0s, 1 API calls
+2026-12-13 05:26:31 [baseline 25/60] Q025 ERROR [pipeline] 6.1s, 1 API calls
+2026-12-13 05:26:37 [baseline 26/60] Q026 ANSWERED 5.9s, 1 API calls
+2026-12-13 05:27:00 [baseline 27/60] Q027 ANSWERED 22.6s, 1 API calls
+2026-12-13 05:27:06 [baseline 28/60] Q028 ANSWERED 6.1s, 1 API calls
+2026-12-13 05:27:13 [baseline 29/60] Q029 ERROR [pipeline] 7.5s, 1 API calls
+2026-12-13 05:27:20 [baseline 30/60] Q030 ANSWERED 6.4s, 1 API calls
+2026-12-13 05:28:05 [baseline 31/60] Q031 ANSWERED 44.6s, 1 API calls
+2026-12-13 05:28:11 [baseline 32/60] Q032 ANSWERED 6.7s, 1 API calls
+2026-12-13 05:28:17 [baseline 33/60] Q033 ANSWERED 6.2s, 1 API calls
+2026-12-13 05:28:43 [baseline 34/60] Q034 ANSWERED 25.5s, 1 API calls
+2026-12-13 05:28:51 [baseline 35/60] Q035 ANSWERED 7.6s, 1 API calls
+2026-12-13 05:28:57 [baseline 36/60] Q036 ERROR [pipeline] 6.7s, 1 API calls
+2026-12-13 05:29:03 [baseline 37/60] Q037 ERROR [pipeline] 5.9s, 1 API calls
+2026-12-13 05:29:09 [baseline 38/60] Q038 ERROR [pipeline] 6.2s, 1 API calls
+2026-12-13 05:29:24 [baseline 39/60] Q039 ANSWERED 14.5s, 1 API calls
+2026-12-13 05:29:31 [baseline 40/60] Q040 ERROR [pipeline] 7.3s, 1 API calls
+2026-12-13 05:29:38 [baseline 41/60] Q041 ANSWERED 6.3s, 1 API calls
+2026-12-13 05:29:45 [baseline 42/60] Q042 ANSWERED 7.0s, 1 API calls
+2026-12-13 05:29:51 [baseline 43/60] Q043 ANSWERED 6.1s, 1 API calls
+2026-12-13 05:29:57 [baseline 44/60] Q044 ERROR [pipeline] 6.3s, 1 API calls
+2026-12-13 05:30:03 [baseline 45/60] Q045 ANSWERED 6.4s, 1 API calls
+2026-12-13 05:30:22 [baseline 45/60] Q046 ERROR [api_other] 18.9s, 1 API calls
+2026-12-13 05:30:28 [baseline 46/60] Q047 INSUFFICIENT_INFORMATION 5.9s, 1 API calls
+2026-12-13 05:30:34 [baseline 47/60] Q048 ERROR [pipeline] 6.1s, 1 API calls
+2026-12-13 05:30:41 [baseline 48/60] Q049 ANSWERED 6.1s, 1 API calls
+2026-12-13 05:30:47 [baseline 49/60] Q050 ANSWERED 6.7s, 1 API calls
+2026-12-13 05:30:53 [baseline 50/60] Q051 ANSWERED 6.2s, 1 API calls
+2026-12-13 05:31:00 [baseline 51/60] Q052 INSUFFICIENT_INFORMATION 6.1s, 1 API calls
+2026-12-13 05:31:06 [baseline 52/60] Q053 INSUFFICIENT_INFORMATION 6.0s, 1 API calls
+2026-12-13 05:31:12 [baseline 53/60] Q054 INSUFFICIENT_INFORMATION 6.4s, 1 API calls
+2026-12-13 05:31:18 [baseline 54/60] Q055 INSUFFICIENT_INFORMATION 6.3s, 1 API calls
+2026-12-13 05:31:24 [baseline 55/60] Q056 INSUFFICIENT_INFORMATION 5.9s, 1 API calls
+2026-12-13 05:31:30 [baseline 56/60] Q057 INSUFFICIENT_INFORMATION 6.3s, 1 API calls
+2026-12-13 05:31:37 [baseline 57/60] Q058 INSUFFICIENT_INFORMATION 6.8s, 1 API calls
+2026-12-13 05:31:48 [baseline 58/60] Q059 INSUFFICIENT_INFORMATION 10.7s, 1 API calls
+2026-12-13 05:31:54 [baseline 59/60] Q060 INSUFFICIENT_INFORMATION 6.4s, 1 API calls
+2026-12-13 05:31:54 baseline: 60 rows saved, statuses {'ANSWERED': 38, 'ERROR': 11, 'INSUFFICIENT_INFORMATION': 11}, 1 still to do
+2026-12-13 05:31:54 agentic: starting (saving after every question)
+2026-12-13 05:32:12 [agentic 1/60] Q001 ANSWERED 17.9s, 3 API calls
+2026-12-13 05:32:39 [agentic 2/60] Q002 ANSWERED 26.8s, 3 API calls
+2026-12-13 05:32:59 [agentic 3/60] Q003 ERROR [pipeline] 19.7s, 3 API calls
+2026-12-13 05:33:17 [agentic 4/60] Q004 ANSWERED 18.2s, 3 API calls
+2026-12-13 05:33:35 [agentic 5/60] Q005 ANSWERED 18.1s, 3 API calls
+2026-12-13 05:33:55 [agentic 6/60] Q006 ERROR [pipeline] 19.5s, 3 API calls
+2026-12-13 05:34:14 [agentic 7/60] Q007 ANSWERED 19.4s, 3 API calls
+2026-12-13 05:34:40 [agentic 8/60] Q008 ANSWERED 26.1s, 3 API calls
+2026-12-13 05:35:00 [agentic 9/60] Q009 ANSWERED 20.0s, 3 API calls
+2026-12-13 05:35:20 [agentic 10/60] Q010 ANSWERED 20.2s, 3 API calls
+2026-12-13 05:35:46 [agentic 11/60] Q011 ANSWERED 25.7s, 3 API calls
+2026-12-13 05:36:15 [agentic 12/60] Q012 ANSWERED 29.4s, 4 API calls
+2026-12-13 05:36:40 [agentic 13/60] Q013 ANSWERED 25.0s, 3 API calls
+2026-12-13 05:36:58 [agentic 14/60] Q014 ANSWERED 17.8s, 3 API calls
+2026-12-13 05:37:17 [agentic 15/60] Q015 ANSWERED 18.6s, 3 API calls
+2026-12-13 05:37:38 [agentic 16/60] Q016 ANSWERED 20.8s, 3 API calls
+2026-12-13 05:38:06 [agentic 17/60] Q017 ANSWERED 28.6s, 3 API calls
+2026-12-13 05:39:36 [agentic 18/60] Q018 INSUFFICIENT_INFORMATION 89.9s, 3 API calls
+2026-12-13 05:39:57 [agentic 19/60] Q019 ANSWERED 21.3s, 3 API calls
+2026-12-13 05:40:15 [agentic 20/60] Q020 ANSWERED 17.8s, 3 API calls
+2026-12-13 05:40:33 [agentic 21/60] Q021 ANSWERED 18.1s, 3 API calls
+2026-12-13 05:40:55 [agentic 22/60] Q022 ANSWERED 21.8s, 3 API calls
+2026-12-13 05:41:12 [agentic 23/60] Q023 ANSWERED 17.2s, 3 API calls
+2026-12-13 05:41:31 [agentic 24/60] Q024 ERROR [pipeline] 18.1s, 3 API calls
+2026-12-13 05:41:48 [agentic 25/60] Q025 ANSWERED 17.9s, 3 API calls
+2026-12-13 05:42:21 [agentic 26/60] Q026 ANSWERED 32.4s, 3 API calls
+2026-12-13 05:42:50 [agentic 27/60] Q027 ANSWERED 29.1s, 4 API calls
+2026-12-13 05:43:08 [agentic 28/60] Q028 ANSWERED 17.7s, 3 API calls
+2026-12-13 05:43:25 [agentic 29/60] Q029 ANSWERED 17.7s, 3 API calls
+2026-12-13 05:43:44 [agentic 30/60] Q030 ANSWERED 19.0s, 3 API calls
+2026-12-13 05:44:02 [agentic 31/60] Q031 ANSWERED 17.5s, 3 API calls
+2026-12-13 05:44:19 [agentic 32/60] Q032 ANSWERED 17.6s, 3 API calls
+2026-12-13 05:44:37 [agentic 33/60] Q033 ANSWERED 17.6s, 3 API calls
+2026-12-13 05:45:06 [agentic 34/60] Q034 ANSWERED 28.9s, 4 API calls
+2026-12-13 05:45:25 [agentic 35/60] Q035 ANSWERED 18.8s, 3 API calls
+2026-12-13 05:45:45 [agentic 36/60] Q036 ERROR [pipeline] 20.3s, 3 API calls
+2026-12-13 05:46:36 [agentic 36/60] Q037 ERROR [api_server] 50.6s, 5 API calls
+2026-12-13 05:46:56 [agentic 37/60] Q038 ERROR [pipeline] 19.7s, 3 API calls
+2026-12-13 05:47:14 [agentic 38/60] Q039 ANSWERED 18.6s, 3 API calls
+2026-12-13 05:47:36 [agentic 39/60] Q040 ERROR [pipeline] 21.8s, 3 API calls
+2026-12-13 05:47:55 [agentic 40/60] Q041 ANSWERED 19.0s, 3 API calls
+2026-12-13 05:48:13 [agentic 41/60] Q042 ANSWERED 18.5s, 3 API calls
+2026-12-13 05:48:32 [agentic 42/60] Q043 ANSWERED 18.3s, 3 API calls
+2026-12-13 05:50:11 [agentic 43/60] Q044 ANSWERED 98.9s, 4 API calls
+2026-12-13 05:50:36 [agentic 44/60] Q045 ANSWERED 24.8s, 3 API calls
+2026-12-13 05:52:17 [agentic 45/60] Q046 ANSWERED 101.6s, 3 API calls
+2026-12-13 05:53:04 [agentic 46/60] Q047 ANSWERED 47.0s, 4 API calls
+2026-12-13 05:53:29 [agentic 47/60] Q048 ANSWERED 24.9s, 3 API calls
+2026-12-13 05:54:00 [agentic 47/60] Q049 ERROR [api_server] 30.8s, 4 API calls
+2026-12-13 05:54:24 [agentic 48/60] Q050 ANSWERED 24.1s, 3 API calls
+2026-12-13 05:54:49 [agentic 49/60] Q051 INSUFFICIENT_INFORMATION 24.9s, 1 API calls
+2026-12-13 05:54:57 [agentic 50/60] Q052 INSUFFICIENT_INFORMATION 7.8s, 1 API calls
+2026-12-13 05:55:05 [agentic 51/60] Q053 CLARIFICATION_REQUIRED 7.8s, 1 API calls
+2026-12-13 05:55:13 [agentic 52/60] Q054 CLARIFICATION_REQUIRED 8.0s, 1 API calls
+2026-12-13 05:55:19 [agentic 53/60] Q055 CLARIFICATION_REQUIRED 6.1s, 1 API calls
+2026-12-13 05:55:27 [agentic 54/60] Q056 INSUFFICIENT_INFORMATION 8.4s, 1 API calls
+2026-12-13 05:55:33 [agentic 55/60] Q057 CLARIFICATION_REQUIRED 6.3s, 1 API calls
+2026-12-13 05:55:39 [agentic 56/60] Q058 INSUFFICIENT_INFORMATION 5.6s, 1 API calls
+2026-12-13 05:55:45 [agentic 57/60] Q059 INSUFFICIENT_INFORMATION 6.2s, 1 API calls
+2026-12-13 05:55:51 [agentic 58/60] Q060 INSUFFICIENT_INFORMATION 6.0s, 1 API calls
+2026-12-13 05:55:51 agentic: 60 rows saved, statuses {'ANSWERED': 41, 'ERROR': 8, 'INSUFFICIENT_INFORMATION': 7, 'CLARIFICATION_REQUIRED': 4}, 2 still to do
+2026-12-13 05:56:11 app check: Agentic RAG Q005 -> ANSWERED, 1 citations, 0 exceptions
+2026-12-13 05:56:32 app check: Agentic RAG Q043 -> ANSWERED, 1 citations, 0 exceptions
+2026-12-13 05:56:40 app check: Agentic RAG Q053 -> CLARIFICATION_REQUIRED, 0 citations, 0 exceptions
+2026-12-13 05:56:46 app check: Baseline RAG Q005 -> ANSWERED, 1 citations, 0 exceptions
+2026-12-13 05:56:52 app check: Baseline RAG Q043 -> ERROR, 0 citations, 0 exceptions
+2026-12-13 05:56:58 app check: Baseline RAG Q053 -> INSUFFICIENT_INFORMATION, 0 citations, 0 exceptions
+2026-12-13 05:56:58 app check: saved results/app_check.csv
+2026-12-13 05:56:58 All done. Next: git add results && git commit && git push (see the steps you were given).
