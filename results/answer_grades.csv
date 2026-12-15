@@ -1,101 +1,101 @@
 pipeline,question_id,answer_fingerprint,answer_correct,grading_note,grader
-baseline,Q001,34b72ca587d0,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q002,0aa3cc02526e,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q003,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q004,66239bb764f3,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q005,f792128291b3,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q006,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q007,215ae872c79a,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q008,9801617a6904,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q009,56b5881e1432,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q010,661d12545a52,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q011,e6a11022be6a,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q012,92ec86aa56ef,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q013,2fc58a951532,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q014,5c2a3968ed34,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q015,a520962f8e56,1.0,"Correct (review every semester); cites pages 1831 and 1892, not the relevant page 1830.","Claude (AI assistant), against reference_answer"
-baseline,Q016,e3dff7c44ba9,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q017,ffcb010d170e,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
+baseline,Q001,7ae0e303e708,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q002,0aa3cc02526e,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q003,fcdda0c79d54,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q004,66239bb764f3,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q005,a37317afd9f9,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q006,940ceca3d076,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q007,7aa3fe2d73d1,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q008,77f5f74f4fcf,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q009,56b5881e1432,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q010,661d12545a52,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q011,e6a11022be6a,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q012,92ec86aa56ef,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q013,2fc58a951532,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q014,5c2a3968ed34,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q015,0808743f3911,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q016,e3dff7c44ba9,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q017,6aa7047a2ece,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
 baseline,Q018,20454a2ffca3,0.0,no answer given (INSUFFICIENT_INFORMATION),automatic
-baseline,Q019,c108b179c370,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q020,583eebccf0c1,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q021,8f75636ed9e7,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q022,91ef4683670b,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q023,8b5cd576d814,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q024,d89217ca9299,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q025,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q026,b81926a404ee,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q027,6fa81145d287,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q028,cd05402857c4,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q029,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q030,99793e5ae5f3,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q031,d03f11ff0b04,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q032,0c2f5b489692,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q033,6ff407516acc,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q034,415aaef98e0c,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q035,ac1174ba7af0,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q036,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q037,3e5481770b5e,0.0,no answer given (ERROR),automatic
+baseline,Q019,6e26ce74229c,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q020,a3f6811bbcf6,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q021,930335da01a1,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q022,ae11d965f13d,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q023,8b5cd576d814,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q024,d89217ca9299,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q025,5bd4867d5a5d,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q026,b81926a404ee,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q027,6fa81145d287,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q028,cd05402857c4,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q029,82a80a0f3bbe,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q030,99793e5ae5f3,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q031,af1140acc509,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q032,0c2f5b489692,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q033,6ff407516acc,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q034,415aaef98e0c,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q035,ac1174ba7af0,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q036,d0ea84bfef93,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q037,887b330ef4f8,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
 baseline,Q038,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q039,7348a758a4f6,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q040,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q041,911c0537f082,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q042,b3a5800c7da8,1.0,Correct: a D average fails the C-average readmission rule.,"Claude (AI assistant), against reference_answer"
-baseline,Q043,ced91eeabc21,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q044,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q045,256f5906de5a,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q046,3cb6f719f059,0.0,no answer given (ERROR),automatic
+baseline,Q039,7348a758a4f6,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q040,9eab5f2c9d4f,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q041,33c2eae3c9b6,0.5,Correct probation restriction; omits explicit 45-credit minimum.,ChatGPT (AI-assisted reference comparison)
+baseline,Q042,b3a5800c7da8,0.5,Correct C-average requirement and negative decision; omits mandatory readmission application after three terms.,ChatGPT (AI-assisted reference comparison)
+baseline,Q043,2193d6917134,0.5,Correct GPA threshold and negative decision; does not explicitly confirm credit requirement is met.,ChatGPT (AI-assisted reference comparison)
+baseline,Q044,367cd889d320,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q045,34b2c4d9bfa1,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q046,88d0bbc5156a,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
 baseline,Q047,a180b139349a,0.0,no answer given (INSUFFICIENT_INFORMATION),automatic
-baseline,Q048,3e5481770b5e,0.0,no answer given (ERROR),automatic
-baseline,Q049,a96382016838,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-baseline,Q050,3c30fb7e68d6,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q001,3cc159fb1ec1,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q002,0aa3cc02526e,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q003,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q004,9a8a58cffde7,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q005,fed82627d6c6,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q006,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q007,fcfefbf8d981,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q008,9801617a6904,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q009,56b5881e1432,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q010,151e96553565,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q011,e6a11022be6a,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q012,be99b9d9f6e0,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q013,63b180f4aa4a,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q014,5c2a3968ed34,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q015,d0b9422c067b,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q016,7cacabaa3963,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q017,44f1982cb111,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
+baseline,Q048,ba8715eca2ae,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q049,3c73c3f3fba5,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+baseline,Q050,1f8e2d5647a8,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q001,3cc159fb1ec1,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q002,b8261b9d1de6,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q003,73fa22f47662,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q004,9a8a58cffde7,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q005,594dd71e5969,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q006,9b030e8adde8,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q007,86c317604130,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q008,9801617a6904,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q009,56b5881e1432,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q010,151e96553565,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q011,e6a11022be6a,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q012,92ec86aa56ef,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q013,2fc58a951532,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q014,5c2a3968ed34,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q015,d465a28fdb2c,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q016,c0615ab6e7e7,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q017,44f1982cb111,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
 agentic,Q018,73c43d03612f,0.0,no answer given (INSUFFICIENT_INFORMATION),automatic
-agentic,Q019,e1945c650a3f,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q020,9b2606fc72b0,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q021,c12fbc544707,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q022,039ac698462d,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q023,7918e3c18f1f,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q024,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q025,95a947d3d9d7,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q026,324a32099174,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q027,da4f3f7cf322,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q028,cd05402857c4,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q029,29d52ec1659e,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q030,265a1aa397b0,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q031,ee7eb0a0864c,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q032,0c2f5b489692,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q033,c0e7a388852c,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q034,098d3d05bd69,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q035,ac1174ba7af0,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q036,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q037,c391387e499f,0.0,no answer given (ERROR),automatic
+agentic,Q019,993bcfe4288a,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q020,f05d63670da9,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q021,b80f62870786,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q022,c5042fb13457,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q023,7918e3c18f1f,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q024,9e9254ac8a75,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q025,1008e9b86cb4,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q026,889cc22bc1a7,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q027,92e6051b511e,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q028,cd05402857c4,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q029,29d52ec1659e,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q030,99793e5ae5f3,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q031,58572000f2b7,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q032,9606a333a2d2,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q033,c0e7a388852c,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q034,098d3d05bd69,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q035,dc55d29e2407,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q036,434ef2ac8088,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q037,4b3fd1bf29a3,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
 agentic,Q038,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q039,7348a758a4f6,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q040,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q041,607b295e3251,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q042,75bb62b6adc9,1.0,Correct: a D average fails the C-average readmission rule.,"Claude (AI assistant), against reference_answer"
-agentic,Q043,e8db5e174a9a,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q044,30aefad5c9cd,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q045,6fe882080778,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q046,38502187b181,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
-agentic,Q047,48156cd7d6a1,1.0,"Both parts correct; the GPA rule is cited from page 1903, not 1832.","Claude (AI assistant), against reference_answer"
-agentic,Q048,b995d844da13,0.5,"States C credit, GPA exclusion and record retention, but does not say what happens to the D course.","Claude (AI assistant), against reference_answer"
-agentic,Q049,c391387e499f,0.0,no answer given (ERROR),automatic
-agentic,Q050,f0d71353eb60,1.0,Matches the reference answer.,"Claude (AI assistant), against reference_answer"
+agentic,Q039,7348a758a4f6,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q040,579b45d4b079,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q041,33c2eae3c9b6,0.5,Correct probation restriction; omits explicit 45-credit minimum.,ChatGPT (AI-assisted reference comparison)
+agentic,Q042,e034ae41aee7,0.5,Correct C-average requirement and negative decision; omits mandatory readmission application after three terms.,ChatGPT (AI-assisted reference comparison)
+agentic,Q043,9d8fed222ee9,0.5,Correct GPA threshold and negative decision; does not explicitly confirm credit requirement is met.,ChatGPT (AI-assisted reference comparison)
+agentic,Q044,38791e2cc618,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q045,9ab1c3bf36e9,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q046,f4e0a5c7f910,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q047,f8162ddce2cb,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q048,e845cad1e668,1.0,"Correct C-credit threshold, GPA exclusion and transcript retention; D exclusion is implicit in the threshold.",ChatGPT (AI-assisted reference comparison)
+agentic,Q049,a5cbe83c6ebe,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
+agentic,Q050,cbacfd0bf149,1.0,Matches the material requirements of the reference answer.,ChatGPT (AI-assisted reference comparison)
