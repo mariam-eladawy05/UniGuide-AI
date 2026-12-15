@@ -1,0 +1,7 @@
+pipeline,question_id,question,expected,status_shown,citations_shown,app_exceptions,seconds
+Agentic RAG,Q005,Is Early Action admission binding at UF?,answer,ANSWERED,1,0,17.9
+Agentic RAG,Q043,A transfer applicant has 65 transferable semester credits but an overall GPA of 1.8. Do they meet the minimum transfer eligibility requirements?,answer,ANSWERED,1,0,21.5
+Agentic RAG,Q053,What grade did I receive in my mathematics course last semester?,abstain,CLARIFICATION_REQUIRED,0,0,7.5
+Baseline RAG,Q005,Is Early Action admission binding at UF?,answer,ANSWERED,1,0,6.0
+Baseline RAG,Q043,A transfer applicant has 65 transferable semester credits but an overall GPA of 1.8. Do they meet the minimum transfer eligibility requirements?,answer,ERROR,0,0,6.2
+Baseline RAG,Q053,What grade did I receive in my mathematics course last semester?,abstain,INSUFFICIENT_INFORMATION,0,0,5.8

@@ -4,9 +4,9 @@
 
 The core NLP, retrieval, RAG and autonomous agent implementation has been completed and tested.
 
-The standalone Python modules and the core development notebook are synchronized.
+The production Python modules and the final integrated notebook represent the final implementation. The core development notebook preserves earlier implementation experiments.
 
-Formal dataset-wide evaluation, Streamlit integration and final team deliverables remain pending.
+Dataset-wide evaluation, Streamlit integration and final integrated notebook execution have been completed.
 
 ## 2. Knowledge Base
 
@@ -115,6 +115,8 @@ Validation includes:
 - Nonempty supporting excerpts.
 - Excerpt existence in the original source.
 - Matching inline citations and citation objects.
+- Support for individual and grouped inline citations.
+- Up to three answer-generation attempts to correct invalid citations.
 - Duplicate citation removal.
 - Trusted document, page and section metadata.
 
@@ -199,7 +201,7 @@ Supported response statuses:
 
 ## 10. Automated Testing
 
-Final standalone regression test results:
+Historical standalone core regression test results:
 
 | Metric | Result |
 |---|---:|
@@ -343,17 +345,40 @@ Provide a loading indicator because agentic requests may require multiple API ca
 - Citation validation does not guarantee complete semantic correctness.
 - Local prompt injection detection is not comprehensive.
 - Successful functional tests do not establish dataset-wide accuracy.
-- Formal evaluation and application integration are still required.
+- Q038 remains a citation validation failure in both pipelines.
+- AI-assisted answer grades require independent human verification.
 
-## 17. Remaining Team Deliverables
+## 17. Final Integration Results
 
-- Formal 60-question evaluation.
-- Retrieval and generation comparison graphs.
-- Streamlit application.
-- Evaluation and application notebook.
-- Final integrated notebook.
-- Final presentation.
+| Metric | Result |
+|---|---:|
+| Full automated test suite | 101 passed |
+| Evaluation questions | 60 |
+| Generation records | 120 |
+| Graded answerable records | 100 |
+| Baseline weighted correctness | 91% |
+| Agentic weighted correctness | 93% |
+| Technical success rate | 98.33% |
+| Remaining technical errors | 2 |
+| Final notebook execution errors | 0 |
+
+The final evaluation includes checkpoint retries.
+Original and corrected first-run results are preserved
+for transparent comparison.
+
+The final integrated notebook is:
+
+`notebooks/UniGuide_AI_Final.ipynb`
+
+Run the complete regression suite with:
+
+```powershell
+python -m pytest tests/ -v
+```
+
+## 18. Remaining Submission Deliverables
+
+- Final repository consolidation.
+- Presentation.
 - Demonstration video.
 - Final submission.
-
-The core implementation is ready for integration.

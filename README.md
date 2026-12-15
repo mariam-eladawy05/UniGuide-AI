@@ -10,7 +10,7 @@
 ![FAISS](https://img.shields.io/badge/Search-FAISS-green)
 ![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-blue)
 ![Streamlit](https://img.shields.io/badge/Interface-Streamlit-red)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Status](https://img.shields.io/badge/Status-Implementation%20Complete-green)
 
 **Natural Language Processing - Final Project 2026**
 
@@ -104,7 +104,7 @@ flowchart TD
 | File Size | Approximately 24.51 MB |
 | Language | English |
 
-The initial knowledge base focuses on academic regulations,
+The knowledge base contains 112 selected pages, 299 chunks and 563 semantic passages. It focuses on academic regulations,
 admission, advising, graduation, registration, examinations,
 academic standing and university deadlines.
 
@@ -214,15 +214,19 @@ jupyter notebook
 
 ### Run the Application
 
-Once the application has been implemented:
-
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
+
+The app has four pages: the AI Academic Advisor chat (Agentic RAG or
+Baseline RAG), the Evaluation Dashboard (read from the files in `results/`),
+System Architecture and About. Chat history is saved locally in
+`.uniguide_history/`, which git ignores. The first question loads the
+embedding model, so it can take a minute.
 
 ## Evaluation Methodology
 
-The planned evaluation compares TF-IDF, BM25, dense retrieval
+The completed evaluation compares TF-IDF, BM25, dense retrieval
 and hybrid retrieval using:
 
 - Precision@K
@@ -234,7 +238,66 @@ and hybrid retrieval using:
 - Abstention Accuracy
 - Response Time
 
-Actual experimental results will be added after implementation.
+### Final Retrieval Results
+
+| Method | Precision@5 | Recall@5 | Hit@5 | MRR@5 |
+|---|---:|---:|---:|---:|
+| TF-IDF | 21.2% | 97% | 98% | 0.906 |
+| BM25 | 20.8% | 96% | 98% | 0.892 |
+| Dense | 17.2% | 81% | 82% | 0.720 |
+| Hybrid RRF | 20% | 94% | 94% | 0.872 |
+
+### Final Generation Results
+
+The evaluation contains 60 questions: 40 direct,
+10 scenario-based and 10 unanswerable questions.
+Both pipelines were evaluated, producing 120 records.
+
+| Metric | Baseline RAG | Agentic RAG |
+|---|---:|---:|
+| Weighted answer correctness | 91% | 93% |
+| Citation page match | 97.87% | 100% |
+| Answerable response rate | 94% | 96% |
+| Strict abstention accuracy | 90% | 60% |
+| Combined decline or clarification rate | 90% | 100% |
+| End-to-end weighted accuracy | 90.83% | 87.50% |
+| Technical success rate | 98.33% | 98.33% |
+| Average response time | 11.64 s | 28.46 s |
+
+Correctness uses AI-assisted reference-answer grading
+with scores of 0, 0.5 and 1. Human verification is recommended.
+Citation page matching does not establish semantic entailment.
+
+The original evaluation recorded 19 technical errors.
+The corrected first run recorded four errors.
+After bounded checkpoint retries, two errors remained.
+
+The agent improves answer coverage and combined
+decline behavior, but requires more API calls and latency.
+
+![Generation comparison](results/graphs/generation_comparison.png)
+
+### Verification
+
+- 101 automated tests passed.
+- Final integrated notebook executed locally.
+- 299 processed chunks and 563 semantic passages.
+- 384-dimensional semantic embeddings.
+- All 120 generation records preserved.
+- All 100 answerable-question grades matched by fingerprint.
+
+### Limitations
+
+- Historical 2025-2026 catalog with 112 selected pages.
+- Generated answers may vary between runs.
+- API availability and throttling affect latency.
+- Citation validation does not guarantee factual completeness.
+- Prompt injection protection is not comprehensive.
+- Q038 failed in both pipelines because generated excerpts
+  did not exactly match retrieved evidence.
+- Generation evaluation uses saved real API responses.
+- The final results include bounded checkpoint retries.
+
 
 ## Development Progress
 
@@ -254,15 +317,15 @@ Actual experimental results will be added after implementation.
 - [x] RAG pipeline
 - [x] Citation verification
 - [x] Agentic AI
-- [ ] Streamlit interface
-- [ ] Performance evaluation
-- [ ] Final integrated notebook
+- [x] Streamlit interface
+- [x] Performance evaluation
+- [x] Final integrated notebook
 - [ ] Demonstration video
 - [ ] Final submission
 
 ## Git Workflow
 
-All members work on their assigned development branches.
+Development was performed on separate team branches. The final implementation is consolidated after integration and regression testing.
 
 Changes must be reviewed and tested before merging into main.
 

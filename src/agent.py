@@ -8,6 +8,7 @@ from google.genai import types
 from .retrieval import retrieve, tokenizer, max_sequence_length, retrieve_neighbor_chunks
 from .rag import (build_context, build_rag_prompt, SYSTEM_PROMPT, normalize_evidence,
                   validate_citations, create_answer_response, generate_content_with_retry)
+from .rag import generate_verified_answer
 AGENT_MAX_RETRIEVAL_ROUNDS = 3
 
 AGENT_INITIAL_K = 5
@@ -922,27 +923,11 @@ def generate_agent_answer(
         context
     )
 
-    response = generate_content_with_retry(
-        contents=prompt,
+    return generate_verified_answer(
+        prompt=prompt,
+        source_map=source_map,
         config=AGENT_GENERATION_CONFIG
     )
-
-    if not response.text:
-
-        raise ValueError(
-            "Agent answer generation returned no response."
-        )
-
-    parsed_response = json.loads(
-        response.text
-    )
-
-    validated_citations = validate_citations(
-        parsed_response,
-        source_map
-    )
-
-    return parsed_response, validated_citations
 AGENT_NEIGHBOR_ANCHORS = 5
 
 
