@@ -243,9 +243,17 @@ def validate_citations(
         raise ValueError("Citations must be a list.")
 
     # Extract inline source identifiers
-    inline_sources = set(
-        re.findall(r"\[(S\d+)\]", answer)
+    inline_sources = set()
+
+    citation_groups = re.findall(
+        r"\[\s*S\d+(?:\s*,\s*S\d+)*\s*\]",
+        answer
     )
+
+    for group in citation_groups:
+        inline_sources.update(
+            re.findall(r"S\d+", group)
+        )
 
     # Non-answer responses must not contain citations
     if status != "ANSWERED":
@@ -470,30 +478,15 @@ def answer_question(question: str) -> dict:
         # Step 5: Generate structured answer
         tools_used.append("gemini_generation")
 
-        response = generate_content_with_retry(
-            contents=user_prompt,
-            config=RAG_GENERATION_CONFIG
-        )
-
-        if not response.text:
-
-            raise ValueError(
-                "The generation model returned no text."
-            )
-
-        # Step 6: Parse JSON
         tools_used.append("json_parsing")
-
-        parsed_response = json.loads(
-            response.text
-        )
-
-        # Step 7: Validate citations and response
         tools_used.append("citation_validation")
 
-        validated_citations = validate_citations(
-            parsed_response,
-            source_map
+        parsed_response, validated_citations = (
+            generate_verified_answer(
+                prompt=user_prompt,
+                source_map=source_map,
+                config=RAG_GENERATION_CONFIG
+            )
         )
 
         # Step 8: Return verified response
@@ -511,7 +504,8 @@ def answer_question(question: str) -> dict:
             "ERROR"
         )
 
-    except ValueError:
+    except ValueError as error:
+        print(f"[RAG validation error] {error}")
 
         return finish(
             "The generated response could not be "
@@ -573,3 +567,68 @@ def generate_content_with_retry(
             )
 
             time.sleep(wait_seconds)
+
+
+MAX_CITATION_ATTEMPTS = 3
+
+
+def generate_verified_answer(
+    prompt,
+    source_map,
+    config,
+    max_attempts=MAX_CITATION_ATTEMPTS
+):
+    """Generate an answer and retry invalid structured responses."""
+
+    if not isinstance(max_attempts, int) or isinstance(max_attempts, bool):
+        raise TypeError("Attempt count must be an integer.")
+
+    if not 1 <= max_attempts <= MAX_CITATION_ATTEMPTS:
+        raise ValueError("Invalid citation attempt count.")
+
+    current_prompt = prompt
+
+    for attempt in range(1, max_attempts + 1):
+
+        response = generate_content_with_retry(
+            contents=current_prompt,
+            config=config
+        )
+
+        try:
+            if not response.text:
+                raise ValueError("Generation returned no text.")
+
+            parsed = json.loads(response.text)
+
+            citations = validate_citations(
+                parsed,
+                source_map
+            )
+
+            return parsed, citations
+
+        except ValueError as error:
+
+            print(
+                f"[Answer validation] Attempt "
+                f"{attempt}/{max_attempts}: {error}"
+            )
+
+            if attempt == max_attempts:
+                raise
+
+            current_prompt = (
+                prompt
+                + "\n\nCORRECTION REQUIRED:\n"
+                + "The previous response failed validation.\n"
+                + f"Validation error: {error}\n"
+                + "Generate a new complete JSON response.\n"
+                + "Copy citation excerpts verbatim from the "
+                  "original evidence.\n"
+                + "Do not paraphrase, combine, or modify excerpts.\n"
+                + "Use only source IDs from the supplied evidence.\n"
+                + "Ensure inline citations match citation objects.\n"
+                + "Do not invent information.\n"
+                + "If evidence is insufficient, abstain."
+            )

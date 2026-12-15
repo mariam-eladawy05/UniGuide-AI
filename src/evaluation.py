@@ -580,7 +580,10 @@ def load_generation_results(path: str = "results/generation_results.csv"):
                    "false_abstention", "technical_error"):
         if column in df:
             df[column] = df[column].map(_as_bool_or_none).astype(object)
-    df["error_kind"] = df.get("error_kind", "").fillna("")
+    if "error_kind" in df.columns:
+        df["error_kind"] = df["error_kind"].astype("string").fillna("")
+    else:
+        df["error_kind"] = ""
     return df
 
 
