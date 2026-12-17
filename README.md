@@ -28,6 +28,18 @@ The system uses Retrieval-Augmented Generation (RAG) to retrieve
 relevant academic policies and generate grounded answers with
 document and page citations.
 
+## Final Project Submission
+
+| Deliverable | File |
+|---|---|
+| Final Presentation | [PowerPoint Presentation](submission/UniGuide_AI_Presentation.pptx) |
+| Demonstration Video | [Project Demo](submission/UniGuide_AI_Demo.mp4) |
+| Final Integrated Notebook | [Jupyter Notebook](notebooks/UniGuide_AI_Final.ipynb) |
+| Source Code | [Implementation](src/) |
+| Evaluation Results | [Experimental Results](results/) |
+| Technical Documentation | [Documentation](documentation/) |
+| Automated Tests | [Test Suite](tests/) |
+
 ## Problem Statement
 
 University regulations are often distributed across lengthy documents,
@@ -163,10 +175,17 @@ UniGuide-AI/
 |   `-- UniGuide_AI_Final.ipynb
 |-- src/
 |-- results/
-|   `-- graphs/
+|   |-- graphs/
+|   |-- original_evaluation/
+|   `-- corrected_first_run/
 |-- tests/
 |-- documentation/
-|-- vector_store/
+|-- scripts/
+|-- uniguide_ui/
+|-- submission/
+|   |-- UniGuide_AI_Presentation.pptx
+|   `-- UniGuide_AI_Demo.mp4
+|-- app.py
 |-- requirements.txt
 |-- .env.example
 |-- .gitignore
@@ -320,8 +339,10 @@ decline behavior, but requires more API calls and latency.
 - [x] Streamlit interface
 - [x] Performance evaluation
 - [x] Final integrated notebook
-- [ ] Demonstration video
-- [ ] Final submission
+- [x] Automated testing
+- [x] Final presentation
+- [x] Demonstration video
+- [x] Final submission
 
 ## Git Workflow
 
